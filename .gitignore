@@ -38,6 +38,8 @@ keyboard-data/
 # Temporary files
 tmp/
 temp/
+COMMIT_MSG.md
+*.commit
 
 # macOS specific
 .AppleDouble
@@ -67,3 +69,52 @@ jspm_packages/
 # Electron build artifacts
 app/
 release/
+packages/
+*.dmg
+*.exe
+*.AppImage
+*.deb
+*.rpm
+
+# Auto-generated files
+.nyc_output/
+lib-cov/
+coverage.lcov
+*.tgz
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Optional REPL history
+.node_repl_history
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# Next.js build output
+.next
+
+# Nuxt.js build / generate output
+.nuxt
+dist
+
+# Storybook build outputs
+.out
+.storybook-out
+
+# Temporary folders
+.tmp/
+
+# Backup files
+*.backup
+*.bak
+*.swp
+*.swo
+*~
