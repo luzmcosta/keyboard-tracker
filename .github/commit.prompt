@@ -1,0 +1,109 @@
+# Conventional Commit Message Standards
+
+## Format Structure
+
+Commit messages should follow this conventional format:
+
+```
+type(scope): brief description (≤ 50 chars)
+
+Intent: Explain the "why" behind this change - what problem does
+it solve or what need does it address?
+
+Changes:
+- Bulleted list of technical modifications
+- What files were modified and how
+- Key implementation details
+
+Value: Benefits and improvements this change provides to users,
+developers, or the system overall.
+```
+
+## Commit Types
+
+**Primary Types:**
+- `feat` - New feature or functionality
+- `fix` - Bug fix or error correction
+- `refactor` - Code improvement without changing behavior
+- `docs` - Documentation changes only
+- `security` - Security-related improvements
+- `perf` - Performance optimizations
+
+**Secondary Types:**
+- `style` - Code formatting, whitespace, etc.
+- `test` - Adding or updating tests
+- `chore` - Maintenance tasks, dependencies
+- `ci` - CI/CD pipeline changes
+- `build` - Build system or external dependencies
+- `revert` - Reverts a previous commit
+
+## Scopes (Project-Specific)
+
+- `core` - Core application functionality
+- `ui` - User interface components
+- `tracking` - Keyboard tracking features
+- `analytics` - Data analysis and reporting
+- `security` - Security implementations
+- `database` - Data storage and persistence
+- `config` - Configuration management
+- `docs` - Documentation updates
+- `scripts` - Build/utility scripts
+- `hooks` - Git hooks and automation
+
+## Examples
+
+### Simple Changes
+```
+fix(tracking): resolve key event duplication
+docs(readme): update installation requirements
+style(ui): align button spacing consistently
+```
+
+### Complex Changes
+```
+feat(analytics): add keyboard heatmap visualization
+
+Intent: Users need visual representation of their most-used keys
+to better understand their typing patterns and identify potential
+ergonomic improvements.
+
+Changes:
+- Add `HeatmapGenerator` class in `src/analytics/heatmap.js`
+- Implement color-coded key frequency mapping
+- Add heatmap tab to main UI in `assets/renderer.js`
+- Update CSS with heatmap color scales in `assets/styles.css`
+
+Value: Provides intuitive visual feedback helping users optimize
+their keyboard layouts and identify repetitive strain patterns.
+```
+
+## Guidelines
+
+- **≤ 50 chars** for subject line (hard limit)
+- **≤ 72 chars** for body lines (readability)
+- **Imperative mood**: "add" not "added", "fix" not "fixed"
+- **Lowercase** after colon: `feat(ui): add button` ✅
+- **No period** at end of subject line
+- **Blank line** between subject and body
+- **Backticks** around `code`, `files`, `paths`, `variables`
+
+## What NOT to Do
+
+❌ `fix bug in tracker`
+❌ `updated some files`
+❌ `WIP: working on feature`
+❌ `Fixed the thing that was broken`
+
+✅ `fix(tracking): resolve event listener memory leak`
+✅ `feat(ui): add keyboard layout switching`
+✅ `docs(security): document input validation`
+
+## Tools
+
+- **Validate message**: `npm run commit-msg "your message"`
+- **Pre-commit checks**: `npm run pre-commit`
+- **Format reference**: `.github/commit.prompt`
+
+---
+*These standards ensure consistent, searchable, and meaningful
+commit history for the keyboard tracker project.*

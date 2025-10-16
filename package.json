@@ -1,0 +1,51 @@
+{
+  "name": "keyboard-tracker",
+  "version": "1.0.0",
+  "description": "Production-ready Electron app for real-time keyboard tracking and usage analytics on macOS. Tested with 296+ keyboard events.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "pack": "electron-builder",
+    "dist": "electron-builder",
+    "security-audit": "npm audit --audit-level=moderate",
+    "security-fix": "npm audit fix",
+    "security-check": "node scripts/security-check.js",
+    "pre-commit": "node scripts/pre-commit-check.js",
+    "commit-msg": "node scripts/commit-msg-check.js",
+    "prestart": "npm run security-check",
+    "predist": "npm run security-audit"
+  },
+  "keywords": [
+    "keyboard",
+    "tracking",
+    "analytics",
+    "electron",
+    "macos"
+  ],
+  "author": "Luz Costa",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^38.3.0",
+    "electron-builder": "^24.0.0",
+    "electron-rebuild": "^3.2.9"
+  },
+  "dependencies": {
+    "node-global-key-listener": "^0.1.1"
+  },
+  "build": {
+    "appId": "com.luzmcosta.keyboard-tracker",
+    "productName": "Keyboard Tracker",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": "dmg"
+    }
+  }
+}

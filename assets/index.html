@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>Keyboard Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Keyboard Tracker</h1>
+      <p>Monitor your keyboard usage and layer activity</p>
+    </header>
+
+    <nav class="tab-navigation">
+      <button class="tab-button active" data-tab="overview">Overview</button>
+      <button class="tab-button" data-tab="combinations">Key
+        Combinations</button>
+      <button class="tab-button" data-tab="layers">Layers</button>
+      <button class="tab-button" data-tab="test-keys">Test Keys</button>
+      <button class="tab-button" data-tab="keymap">Keymap Config</button>
+      <button class="tab-button" data-tab="export">Export</button>
+    </nav>
+
+    <main class="main-content">
+      <!-- Overview Tab -->
+      <div id="overview" class="tab-content active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Key Presses</h3>
+            <div class="stat-value" id="total-keys">-</div>
+          </div>
+          <div class="stat-card">
+            <h3>Key Combinations</h3>
+            <div class="stat-value" id="total-combinations">-</div>
+          </div>
+          <div class="stat-card">
+            <h3>Days Tracked</h3>
+            <div class="stat-value" id="total-days">-</div>
+          </div>
+          <div class="stat-card">
+            <h3>Avg Keys/Day</h3>
+            <div class="stat-value" id="avg-keys-day">-</div>
+          </div>
+        </div>
+
+        <div class="daily-usage-section">
+          <h2>Daily Usage</h2>
+          <div class="date-picker">
+            <label for="usage-date">Select Date:</label>
+            <input type="date" id="usage-date" />
+            <button id="load-daily-usage">Load Usage</button>
+          </div>
+          <div id="daily-usage-display" class="usage-display">
+            <p>Select a date to view daily usage statistics</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Combinations Tab -->
+      <div id="combinations" class="tab-content">
+        <h2>Most Used Key Combinations</h2>
+        <div class="combinations-container">
+          <table class="combinations-table">
+            <thead>
+              <tr>
+                <th>Combination</th>
+                <th>Usage Count</th>
+                <th>Last Used</th>
+              </tr>
+            </thead>
+            <tbody id="combinations-list">
+              <tr>
+                <td colspan="3">Loading combinations...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Layers Tab -->
+      <div id="layers" class="tab-content">
+        <h2>Keyboard Layers</h2>
+        <div class="layers-info">
+          <div class="layer-legend">
+            <h3>Layer Legend</h3>
+            <div class="layer-item">
+              <span class="layer-indicator layer-0"></span>
+              <span>Layer 0: Base Layer</span>
+            </div>
+            <div class="layer-item">
+              <span class="layer-indicator layer-1"></span>
+              <span>Layer 1: Shift Layer</span>
+            </div>
+            <div class="layer-item">
+              <span class="layer-indicator layer-2"></span>
+              <span>Layer 2: Function Layer</span>
+            </div>
+            <div class="layer-item">
+              <span class="layer-indicator layer-3"></span>
+              <span>Layer 3: Function + Shift</span>
+            </div>
+          </div>
+          <div class="current-layer">
+            <h3>Current Layer</h3>
+            <div class="current-layer-display">
+              <span id="current-layer-number">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Keymap Config Tab -->
+      <div id="keymap" class="tab-content">
+        <h2>Keymap Configuration</h2>
+
+        <!-- System Keyboard Layout Section -->
+        <div class="system-keymap-section">
+          <h3>System Keyboard Layout</h3>
+          <div class="system-keymap-info">
+            <div class="keymap-detection">
+              <div class="detection-item">
+                <label>Detected Layout:</label>
+                <span id="detected-layout"
+                  class="detection-value">Detecting...</span>
+              </div>
+              <div class="detection-item">
+                <label>Language:</label>
+                <span id="detected-language"
+                  class="detection-value">Detecting...</span>
+              </div>
+              <div class="detection-item">
+                <label>Input Source:</label>
+                <span id="input-source"
+                  class="detection-value">Detecting...</span>
+              </div>
+              <div class="detection-item">
+                <label>Keyboard Type:</label>
+                <span id="keyboard-type"
+                  class="detection-value">Detecting...</span>
+              </div>
+            </div>
+            <div class="layout-actions">
+              <button id="refresh-layout" class="control-button">Refresh
+                Detection</button>
+              <button id="test-layout" class="control-button">Test Current
+                Layout</button>
+            </div>
+          </div>
+
+          <!-- Key Layout Visualization -->
+          <div class="key-layout-preview">
+            <h4>Key Layout Preview</h4>
+            <div class="keyboard-preview" id="keyboard-preview">
+              <div class="keyboard-row">
+                <div class="key" data-key="Escape">Esc</div>
+                <div class="key" data-key="F1">F1</div>
+                <div class="key" data-key="F2">F2</div>
+                <div class="key" data-key="F3">F3</div>
+                <div class="key" data-key="F4">F4</div>
+                <div class="key" data-key="F5">F5</div>
+                <div class="key" data-key="F6">F6</div>
+                <div class="key" data-key="F7">F7</div>
+                <div class="key" data-key="F8">F8</div>
+                <div class="key" data-key="F9">F9</div>
+                <div class="key" data-key="F10">F10</div>
+                <div class="key" data-key="F11">F11</div>
+                <div class="key" data-key="F12">F12</div>
+              </div>
+              <div class="keyboard-row">
+                <div class="key" data-key="`">~<br>`</div>
+                <div class="key" data-key="1">!<br>1</div>
+                <div class="key" data-key="2">@<br>2</div>
+                <div class="key" data-key="3">#<br>3</div>
+                <div class="key" data-key="4">$<br>4</div>
+                <div class="key" data-key="5">%<br>5</div>
+                <div class="key" data-key="6">^<br>6</div>
+                <div class="key" data-key="7">&<br>7</div>
+                <div class="key" data-key="8">*<br>8</div>
+                <div class="key" data-key="9">(<br>9</div>
+                <div class="key" data-key="0">)<br>0</div>
+                <div class="key" data-key="-">_<br>-</div>
+                <div class="key" data-key="=">+<br>=</div>
+                <div class="key wide" data-key="Backspace">⌫</div>
+              </div>
+              <div class="keyboard-row">
+                <div class="key wider" data-key="Tab">⇥</div>
+                <div class="key" data-key="q">Q</div>
+                <div class="key" data-key="w">W</div>
+                <div class="key" data-key="e">E</div>
+                <div class="key" data-key="r">R</div>
+                <div class="key" data-key="t">T</div>
+                <div class="key" data-key="y">Y</div>
+                <div class="key" data-key="u">U</div>
+                <div class="key" data-key="i">I</div>
+                <div class="key" data-key="o">O</div>
+                <div class="key" data-key="p">P</div>
+                <div class="key" data-key="[">{<br>[</div>
+                <div class="key" data-key="]">}<br>]</div>
+                <div class="key wider" data-key="\">|<br>\</div>
+              </div>
+              <div class="keyboard-row">
+                <div class="key widest" data-key="CapsLock">⇪</div>
+                <div class="key" data-key="a">A</div>
+                <div class="key" data-key="s">S</div>
+                <div class="key" data-key="d">D</div>
+                <div class="key" data-key="f">F</div>
+                <div class="key" data-key="g">G</div>
+                <div class="key" data-key="h">H</div>
+                <div class="key" data-key="j">J</div>
+                <div class="key" data-key="k">K</div>
+                <div class="key" data-key="l">L</div>
+                <div class="key" data-key=";">:<br>;</div>
+                <div class="key" data-key="'">"<br>'</div>
+                <div class="key widest" data-key="Enter">⏎</div>
+              </div>
+              <div class="keyboard-row">
+                <div class="key shift-key" data-key="Shift">⇧</div>
+                <div class="key" data-key="z">Z</div>
+                <div class="key" data-key="x">X</div>
+                <div class="key" data-key="c">C</div>
+                <div class="key" data-key="v">V</div>
+                <div class="key" data-key="b">B</div>
+                <div class="key" data-key="n">N</div>
+                <div class="key" data-key="m">M</div>
+                <div class="key" data-key=","><br>,</div>
+                <div class="key" data-key=".">><br>.</div>
+                <div class="key" data-key="/">?<br>/</div>
+                <div class="key shift-key" data-key="Shift">⇧</div>
+              </div>
+              <div class="keyboard-row bottom-row">
+                <div class="key modifier" data-key="Control">⌃</div>
+                <div class="key modifier" data-key="Alt">⌥</div>
+                <div class="key modifier" data-key="Meta">⌘</div>
+                <div class="key spacebar" data-key="Space"> </div>
+                <div class="key modifier" data-key="Meta">⌘</div>
+                <div class="key modifier" data-key="Alt">⌥</div>
+                <div class="key modifier" data-key="Control">⌃</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="keymap-section">
+          <div class="current-config">
+            <h3>Saved Configurations</h3>
+            <div id="current-config-display">
+              <p>No keymap configuration loaded</p>
+            </div>
+          </div>
+          <div class="config-upload">
+            <h3>Upload New Configuration</h3>
+            <div class="upload-form">
+              <input type="text" id="config-name"
+                placeholder="Configuration Name" />
+              <textarea id="config-data"
+                placeholder="Paste your keymap configuration (JSON format)"
+                rows="10"></textarea>
+              <button id="save-config">Save Configuration</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Test Keys Tab -->
+      <div id="test-keys" class="tab-content">
+        <h2>Test Keyboard Input</h2>
+        <div class="test-section">
+          <div class="test-instructions">
+            <p>Use this tab to test keyboard inputs and see exactly what the app
+              detects. Click in the test area below and press keys or key
+              combinations.</p>
+          </div>
+
+          <div class="test-input-area">
+            <h3>Test Area</h3>
+            <div class="key-test-zone" id="key-test-zone" tabindex="0">
+              <p class="test-placeholder">Click here and press any key or key
+                combination to test...</p>
+            </div>
+          </div>
+
+          <div class="test-results">
+            <div class="current-detection">
+              <h3>Current Detection</h3>
+              <div class="detection-display">
+                <div class="detection-item">
+                  <label>Keys Pressed:</label>
+                  <span id="current-keys" class="detection-value">None</span>
+                </div>
+                <div class="detection-item">
+                  <label>Current Layer:</label>
+                  <span id="current-layer-test" class="detection-value">0</span>
+                </div>
+                <div class="detection-item">
+                  <label>Combination:</label>
+                  <span id="current-combination"
+                    class="detection-value">None</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="test-log">
+              <h3>Key Event Log</h3>
+              <div class="log-controls">
+                <button id="clear-log" class="control-button">Clear Log</button>
+                <button id="toggle-recording" class="control-button active"
+                  data-recording="true">Recording</button>
+              </div>
+              <div class="log-container" id="key-log">
+                <div class="log-entry">
+                  <span class="timestamp">Ready to log key events...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export Tab -->
+      <div id="export" class="tab-content">
+        <h2>Export Data</h2>
+        <div class="export-section">
+          <p>Export your keyboard tracking data for analysis or backup.</p>
+          <div class="export-options">
+            <button id="export-json" class="export-button">Export as
+              JSON</button>
+            <button id="export-csv" class="export-button">Export as CSV</button>
+          </div>
+          <div id="export-status" class="export-status"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+
+</html>
