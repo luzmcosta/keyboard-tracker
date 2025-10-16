@@ -21,10 +21,30 @@
     "tracking",
     "analytics",
     "electron",
-    "macos"
+    "macos",
+    "usage-analytics",
+    "key-monitoring",
+    "productivity",
+    "ergonomics",
+    "security",
+    "real-time",
+    "desktop-app",
+    "accessibility"
   ],
-  "author": "Luz Costa",
+  "author": {
+    "name": "Luz Costa",
+    "email": "luzmcosta@users.noreply.github.com",
+    "url": "https://github.com/luzmcosta"
+  },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luzmcosta/keyboard-tracker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/luzmcosta/keyboard-tracker/issues"
+  },
+  "homepage": "https://github.com/luzmcosta/keyboard-tracker#readme",
   "devDependencies": {
     "electron": "^38.3.0",
     "electron-builder": "^24.0.0",
@@ -33,6 +53,17 @@
   "dependencies": {
     "node-global-key-listener": "^0.1.1"
   },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
   "build": {
     "appId": "com.luzmcosta.keyboard-tracker",
     "productName": "Keyboard Tracker",
